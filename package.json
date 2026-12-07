@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "format": "prettier --write \"tests/**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "check": "prettier --check \"tests/**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "lint": "eslint \"tests/**/*.{ts,tsx,js,jsx}\""
+    "format": "prettier --write \"{tests,fixtures}/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "check": "prettier --check \"{tests,fixtures}/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "lint": "eslint \"{tests,fixtures}/**/*.{ts,tsx,js,jsx}\""
   },
   "keywords": [],
   "author": "",

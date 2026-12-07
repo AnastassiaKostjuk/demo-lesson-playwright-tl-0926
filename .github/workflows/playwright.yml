@@ -2,9 +2,9 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [main, master, homework-17]
+    branches: [main, master, homework-17, homework-23]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, homework-22]
 
 jobs:
   test:
