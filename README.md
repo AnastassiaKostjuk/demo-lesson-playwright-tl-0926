@@ -1,25 +1,29 @@
-# Test Automation Template
+﻿# Delivery app Playwright tests
 
-This project is a **Test Automation Template** designed for the course at **Tallinn Learning School**. It is intended for learning and practicing:
+Component-style UI tests for the Delivery app, using Playwright route interception for sign-in and order APIs.
 
-- The **Page Object Pattern**.
-- Writing **End-to-End (E2E) Tests**.
-- Using **Mocks** with **Playwright**.
+## Requirements
 
-## Configuration Instructions
+- Node.js 22+
+- Install dependencies with `npm ci`
+- Install Chromium with `npx playwright install chromium`
 
-### Step 1: Rename the File
-Rename the provided `prod.env.example` file to `prod.env` in the root directory of the project.
+## Run
 
-### Step 2: Fill in the Values
-Open the `prod.env` file and fill in the following fields with the required configuration values:
+```sh
+URL=https://fe-delivery.tallinn-learning.ee/signin TEST_USERNAME=placeholder TEST_PASSWORD=placeholder npx playwright test tests/ui/uiOnMocks.spec.ts --project=chromium
+```
 
-- **TEST_USERNAME**: The username for the service.
-- **TEST_PASSWORD**: The password for the service.
-- **URL**: The base URL for the service.
+`LoginPage` reads these three environment variables at import time. Mocked tests replace the sign-in and order requests, so the placeholder credentials are not sent. Do not commit real credentials, access tokens, or authenticated browser state.
 
-Example:
-```plaintext
-TEST_USERNAME=myUsername
-TEST_PASSWORD=myPassword
-URL=https://example.com
+## Mock coverage
+
+`tests/ui/uiOnMocks.spec.ts` verifies mocked sign-in, order creation, OPEN and DELIVERED order search, missing orders (404), and server errors (500).
+
+## Agent prompt and MCP note
+
+Prompt used: “Use the connected Playwright MCP to open https://fe-delivery.tallinn-learning.ee/signin and inspect order search. Check how the app displays a DELIVERED order. Compare tests/ui/uiOnMocks.spec.ts with the interface, fix the test if needed, and run it. Do not create a real order or save authenticated browser state.”
+
+Playwright MCP inspection confirmed that the sign-in page exposes a tracking-code field, but its search button is covered by the sign-in form before authentication. The DELIVERED test therefore exercises the authenticated order-search UI with mocked sign-in and mocked order-search responses. It checks that the found-order details are visible and contain the DELIVERED status. The complete `uiOnMocks.spec.ts` run passed locally (18 tests across Chromium, Firefox, and WebKit). No real order or authenticated browser state was used.
+
+Repository: https://github.com/AnastassiaKostjuk/demo-lesson-playwright-tl-0926
